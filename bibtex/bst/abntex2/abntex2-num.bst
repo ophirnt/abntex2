@@ -1,5 +1,5 @@
 %% abntex2-num.bst, v<VERSION> laurocesar
-%% Copyright 2012-<COPYRIGHT_YEAR> by abnTeX2 group at http://www.abntex.net.br/ 
+%% Copyright 2012-<COPYRIGHT_YEAR> by abnTeX2 group at http://www.abntex.net.br/
 %%
 %% This work may be distributed and/or modified under the
 %% conditions of the LaTeX Project Public License, either version 1.3
@@ -10,14 +10,14 @@
 %% version 2005/12/01 or later.
 %%
 %% This work has the LPPL maintenance status `maintained'.
-%% 
+%%
 %% The Current Maintainer of this work is the abnTeX2 team, led
-%% by Lauro César Araujo. Further information are available on 
+%% by Lauro César Araujo. Further information are available on
 %% http://www.abntex.net.br/
 %%
 %% Creator and original mantainer: Gerald Weber <gweber@codigolivre.org.br>
 %% Copyright 2001-2003 by the abnTeX group at http://abntex.codigolivre.org.br
-%% 
+%%
 %% This file is an *extensive* modification from a file generated with the docstrip utility.
 %% The original source files were:
 %% merlin.mbs  (with options: `babel,nm-revf,aunm-semi,nmlm,x3,m3,dt-end,yr-com,xmth,vnum-x,volp-com,jwdpg,jwdvol,num-xser,btit-rm,bt-rm,pg-bk,add-pub,pub-date,pub-xpar,pre-pub,isbn,issn,pp,ed,abr,ednx,nfss')
@@ -243,7 +243,8 @@ FUNCTION {space.word} { " " swap$ * " " * }
 
 FUNCTION {bbl.and}
 { abnt.and.type #0 = {" e "} 'skip$ if$
-  abnt.and.type #1 = {" \& "} 'skip$ if$}
+  abnt.and.type #1 = {" \& "} 'skip$ if$
+  abnt.and.type #2 = {" and "} 'skip$ if$}
 FUNCTION {bbl.chapter} { "cap." }
 FUNCTION {bbl.colon} {": "}
 FUNCTION {bbl.editors} { "Ed." }
@@ -346,7 +347,7 @@ FUNCTION {bibinfo.warn}
 FUNCTION {write.field.verbatim}
 {
 duplicate$ missing$
-  {pop$ pop$} 
+  {pop$ pop$}
   {
   s text.length$ #0 >
     {s "," * newline$ write$ "" 's :=}
@@ -604,7 +605,7 @@ FUNCTION {format.illustrated}
   if$
 }
 FUNCTION {format.isbn}
-{ isbn "isbn" bibinfo.check duplicate$ empty$ 
+{ isbn "isbn" bibinfo.check duplicate$ empty$
     'skip$
     {new.block "ISBN " swap$ *}
   if$
@@ -865,7 +866,7 @@ FUNCTION {extract.num}
     { pop$ s }
   if$
 }
- 
+
 FUNCTION {format.edition}
 { edition duplicate$ empty$ 'skip$
     {output.state mid.sentence = { "l" } { "t" } if$ change.case$
@@ -1258,8 +1259,8 @@ FUNCTION {format.names.for.label2} %abnt-alf only
      abnt.cite.style #0 = {"u" change.case$} 'skip$ if$ 't :=
       nameptr #1 >
         {namesleft #1 >
-            { numnames abnt.etal.cite > 
-	      {#0 'namesleft := abnt.etal.cite {bbl.etal *} 'skip$ if$} 
+            { numnames abnt.etal.cite >
+	      {#0 'namesleft := abnt.etal.cite {bbl.etal *} 'skip$ if$}
 	      {"; " * t * } if$ }
             { t "OTHERS" = t "others" = or
 	      {abnt.etal.cite {bbl.etal *} 'skip$ if$}
@@ -1509,11 +1510,12 @@ FUNCTION { abnt-options2 }
     abnt-and-type empty$
     'skip$ {abnt-and-type "e" =
               {#0} {abnt-and-type "&" =
-                {#1} {#0} if$} if$
+                {#1} {abnt-and-type "and" =
+                  {#2} {#0} if$} if$} if$
             'abnt.and.type :=
       "abnt-and-type" abnt-and-type abnt.display.options}
     if$
-    
+
     abnt-thesis-year empty$
     'skip$ {abnt-thesis-year "final" =
               {#0} {abnt-thesis-year "title" =
@@ -1584,7 +1586,7 @@ FUNCTION { abnt-options3 }
     abnt-verbatim-entry empty$
     'skip$ {abnt-verbatim-entry "yes" = 'abnt.verbatim.entry :=
     "abnt-verbatim-entry" abnt-verbatim-entry abnt.display.options} if$
-  
+
   abnt.show.options #2 = 'fin.entry  'skip$ if$
   }
 
@@ -1624,7 +1626,7 @@ FUNCTION { iso.year.label }
 FUNCTION { iso.date }
 {  iso.date.place
      { abnt.alf
-	 'skip$ 
+	 'skip$
           {year output new.sentence}
 	 if$}
     'skip$ if$}
@@ -2014,7 +2016,7 @@ if$
 }
 
 FUNCTION {presort}
-{ 
+{
  any.sort
   "    " * year field.or.null sortify * "    " * title field.or.null
   sort.format.title * #1 entry.max$ substring$
@@ -2032,7 +2034,7 @@ FUNCTION {set.default.abnt.variables}
   %
   "abnt-alf.bst,v " = 'abnt.alf := % #1 para abnt-alf #0 para abnt-num
   "$Revision: v<VERSION> $" extract.cvs.key 'abnt.bst.revision :=
-  #0 'abnt.and.type     :=     % #0 "e"; #1 "&"
+  #0 'abnt.and.type     :=     % #0 "e"; #1 "&"; #2 "and"
   "\emph" 'abnt.emphasize :=
   #0 'abnt.cite.style :=       %default norm version for NBR10520
                                %#0 \cite=(AUTHOR, YEAR)
@@ -2041,7 +2043,7 @@ FUNCTION {set.default.abnt.variables}
   abnt.doi.expand.to.url 'abnt.doi :=
   #3 'abnt.etal.cite :=
   #3 'abnt.etal.list :=
-  "et al." 'abnt.etal.text :=
+  "\textit{et al.}" 'abnt.etal.text :=
   #0 'abnt.full.initials :=
   #0 'abnt.last.names :=      %#0 abnt-style, #1 bibtex-style
   #1 'abnt.ldots.type :=      %#0 use nothing, #1 use \ldots, #2 use $\ldots$, 3# use {...}
